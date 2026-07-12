@@ -1,0 +1,12 @@
+.parent-portal {
+  padding: 20px;
+}
+
+.parent-portal h1 {
+  margin-bottom: 10px;
+}
+
+.parent-portal p {
+  font-size: 16px;
+  color: #555;
+}

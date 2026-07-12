@@ -1,7 +1,11 @@
-function App() {
+import React from "react";
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./routes/AppRoutes";
+
+export default function App() {
   return (
-    <h1>Yearwood's Preparatory School Information Management System</h1>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }
-
-export default App;

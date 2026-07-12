@@ -1,0 +1,23 @@
+.settings {
+  padding: 20px;
+}
+
+.settings form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.settings label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.settings select, 
+.settings input[type="checkbox"] {
+  margin-top: 5px;
+}
+
+.settings button {
+  margin-top: 15px;
+}

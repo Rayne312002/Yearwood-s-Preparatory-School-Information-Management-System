@@ -1,16 +1,98 @@
-# React + Vite
+# Yearwood Preparatory School - SIMS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **School Information Management System (SIMS)** built with **React + Vite**.  
+This system provides role-based access for **Parents** and **Staff**, enabling secure login, dashboards, attendance tracking, reports, and settings management.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
+- **Home Page**: Entry point with role selection (Parent Portal / Staff Login).
+- **Parent Portal**:
+  - Login with email + password
+  - Access to child progress reports
+  - Settings for parent account
+- **Staff Portal**:
+  - Login with email + password
+  - Dashboard overview
+  - Attendance management
+  - Reports generation
+  - Add child records
+  - Settings for staff account
+- **Role-based Navigation**: Separate navbars for parents and staff.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
+- **Frontend**: React + Vite
+- **Routing**: React Router DOM
+- **Styling**: Inline styles (can be extended with CSS/SCSS)
+- **Deployment**: Vercel
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📂 Project Structure
+src/
+├── assets/
+│   └── images/
+│       └── YP-logo.png
+├── components/
+│   ├── ParentNavbar.jsx
+│   └── StaffNavbar.jsx
+├── pages/
+│   ├── YearwoodPrepHome.jsx
+│   ├── ParentPortal/
+│   │   ├── ParentLogin.jsx
+│   │   ├── ParentHome.jsx
+│   │   ├── ParentProgress.jsx
+│   │   └── ParentSettings.jsx
+│   └── StaffPortal/
+│       ├── StaffLogin.jsx
+│       ├── Dashboard.jsx
+│       ├── Attendance.jsx
+│       ├── Reports.jsx
+│       ├── Settings.jsx
+│       └── AddChild.jsx
+└── routes/
+└── AppRoutes.jsx
+
+
+---
+
+## ⚙️ Setup Instructions
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/sims.git
+   cd sims
+Install dependecies
+npm install
+
+Run Locally
+npm run dev
+
+Build for production
+npm run build
+
+Preview Build
+npm run preview
+
+** Deployment (Vercel)
+Push your project to GitHub.
+
+Connect repo to Vercel.
+
+Framework preset: Vite
+
+Build command: vite build
+
+Output directory: dist
+
+**Notes
+Signup and Forgot Password routes are currently disabled for stability.
+
+Parent and Staff login redirect to their respective portals.
+
+Future updates will include authentication, database integration, and polished UI.
+
+
+---
