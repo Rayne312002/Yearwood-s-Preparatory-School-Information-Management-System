@@ -1,4 +1,8 @@
 import React, { useState } from "react";
+import '../../styles/StaffNavbar.css';
+import '../../styles/Global.css';
+import BackToHome from '../../components/BackToHome';
+<BackToHome />
 
 export default function AddChild() {
   const [childName, setChildName] = useState("");
@@ -13,6 +17,7 @@ export default function AddChild() {
 
   return (
     <div style={{ padding: "20px" }}>
+    
       <h2>Register New Child</h2>
       <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "15px", maxWidth: "400px" }}>
         <input

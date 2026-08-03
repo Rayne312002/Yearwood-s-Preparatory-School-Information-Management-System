@@ -1,25 +1,33 @@
-import React from "react";
+import React from 'react';
+import { Link } from 'react-router-dom';
+import '../../styles/Dashboard.css';
+import '../../styles/DashboardCard.css';
+import '../../styles/StaffNavbar.css';
+import BackToHome from '../../components/BackToHome';
+<BackToHome />
 
-export default function Dashboard() {
+const Dashboard = () => {
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Welcome to Yearwood’s Preparatory SIMS</h1>
-      <p>Quick overview for teachers and parents.</p>
+    <div className="portal-container">
+    
+      <h2>Staff Dashboard</h2>
+      <p>Welcome back, Staff! Manage your daily tasks below.</p>
 
-      <div style={{ display: "flex", gap: "20px", marginTop: "20px" }}>
-        <div style={{ flex: 1, backgroundColor: "#e8f5e9", padding: "20px", borderRadius: "8px" }}>
-          <h2>Total Students</h2>
-          <p>45</p>
-        </div>
-        <div style={{ flex: 1, backgroundColor: "#fff9c4", padding: "20px", borderRadius: "8px" }}>
-          <h2>Today’s Attendance</h2>
-          <p>42 present</p>
-        </div>
-        <div style={{ flex: 1, backgroundColor: "#bbdefb", padding: "20px", borderRadius: "8px" }}>
-          <h2>Upcoming Events</h2>
-          <p>Storytime Friday</p>
-        </div>
+      <nav>
+        <ul>
+          <li><Link to="/staff/attendance">Attendance</Link></li>
+          <li><Link to="/staff/daycare">Daycare Categories</Link></li>
+          <li><Link to="/staff/reports">Reports</Link></li>
+          <li><Link to="/staff/settings">Settings</Link></li>
+          <li><Link to="/staff/add-child">Add Child</Link></li>
+        </ul>
+      </nav>
+
+      <div className="portal-content">
+        <p>Select a section above to manage school data.</p>
       </div>
     </div>
   );
-}
+};
+
+export default Dashboard;

@@ -1,16 +1,27 @@
-import React from "react";
-
-export default function ParentHome() {
+import React from 'react';
+import { Link } from 'react-router-dom';
+import '../../styles/ParentPortal.css';
+import '../../styles/ParentNavbar.css';
+import BackToHome from '../../components/BackToHome';
+<BackToHome />
+const ParentHome = () => {
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Parent Portal</h2>
-      <p>Welcome! Here you can view your child’s progress and school announcements.</p>
+    <div className="portal-container">
+      <h2>Parent Home</h2>
+      <p>Welcome to Yearwood’s Preparatory School Information Management System.</p>
 
-      <h3>Announcements</h3>
-      <ul>
-        <li>🎉 Storytime Friday at 10 AM</li>
-        <li>📸 Picture Day next Monday</li>
-      </ul>
+      <nav>
+        <ul>
+          <li><Link to="/parent/progress">View Child Progress</Link></li>
+          <li><Link to="/parent/settings">Account Settings</Link></li>
+        </ul>
+      </nav>
+
+      <div className="portal-content">
+        <p>Select an option above to continue.</p>
+      </div>
     </div>
   );
-}
+};
+
+export default ParentHome;

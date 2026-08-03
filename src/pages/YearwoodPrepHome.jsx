@@ -1,4 +1,5 @@
 import React from "react";
+import '../styles/Global.css';
 import { useNavigate } from "react-router-dom";
 
 export default function YearwoodPrepHome() {
@@ -17,7 +18,7 @@ export default function YearwoodPrepHome() {
       }}
     >
       <h1 style={{ marginBottom: "10px" }}>
-        Yearwood’s Preparatory School
+        Yearwood’s Preparatory and Daycare 
       </h1>
       <h2 style={{ marginBottom: "30px" }}>
         School Information Management System (SIMS)
@@ -28,7 +29,7 @@ export default function YearwoodPrepHome() {
 
       <div style={{ display: "flex", gap: "30px" }}>
         <button
-          onClick={() => navigate("/parent-login")}
+          onClick={() => navigate("/parent/login")}
           style={{
             padding: "15px 30px",
             backgroundColor: "#90caf9",
@@ -42,7 +43,7 @@ export default function YearwoodPrepHome() {
         </button>
 
         <button
-          onClick={() => navigate("/staff-login")}
+          onClick={() => navigate("/staff/login")}
           style={{
             padding: "15px 30px",
             backgroundColor: "#a5d6a7",

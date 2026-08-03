@@ -1,4 +1,9 @@
 import React, { useState } from "react";
+import '../../styles/ParentPortal.css';
+import '../../styles/ParentNavbar.css';
+import BackToHome from '../../components/BackToHome';
+
+<BackToHome />
 
 export default function ParentSettings() {
   const [email, setEmail] = useState("");
@@ -8,11 +13,12 @@ export default function ParentSettings() {
   const handleSubmit = (e) => {
     e.preventDefault();
     alert(`Settings updated:\nEmail: ${email}\nPassword: ${password}\nNotifications: ${notifications}`);
-    // Later: send data to backend or database
+  
   };
 
   return (
     <div style={{ padding: "20px" }}>
+    
       <h2>Parent Portal Settings</h2>
       <form
         onSubmit={handleSubmit}

@@ -1,48 +1,31 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
+import '../../styles/Attendance.css';
+import '../../styles/Table.css';
+import '../../styles/StaffNavbar.css';
+import BackToHome from '../../components/BackToHome';
+<BackToHome />
+const Attendance = () => {
+  const [records, setRecords] = useState([]);
 
-export default function Attendance() {
-  // Example student list
-  const [students, setStudents] = useState([
-    { id: 1, name: "John Doe", present: true },
-    { id: 2, name: "Jane Smith", present: false },
-    { id: 3, name: "Sam Brown", present: true },
-  ]);
-
-  // Toggle attendance
-  const toggleAttendance = (id) => {
-    setStudents((prev) =>
-      prev.map((student) =>
-        student.id === id ? { ...student, present: !student.present } : student
-      )
-    );
+  const markAttendance = (childName, status) => {
+    const newRecord = { childName, status, date: new Date().toLocaleDateString() };
+    setRecords([...records, newRecord]);
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Attendance</h1>
-      <p>Track and manage student attendance records here.</p>
+    <div>
+      
+      <h3>Staff Attendance Management</h3>
+      <button onClick={() => markAttendance("John Doe", "Present")}>Mark John Present</button>
+      <button onClick={() => markAttendance("Jane Doe", "Absent")}>Mark Jane Absent</button>
 
-      <ul style={{ listStyle: "none", padding: 0 }}>
-        {students.map((student) => (
-          <li
-            key={student.id}
-            style={{
-              marginBottom: "10px",
-              padding: "10px",
-              backgroundColor: student.present ? "#e8f5e9" : "#ffcdd2",
-              borderRadius: "6px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <span>{student.name}</span>
-            <button onClick={() => toggleAttendance(student.id)}>
-              {student.present ? "Present ✅" : "Absent ❌"}
-            </button>
-          </li>
+      <ul>
+        {records.map((rec, idx) => (
+          <li key={idx}>{rec.date} - {rec.childName}: {rec.status}</li>
         ))}
       </ul>
     </div>
   );
-}
+};
+
+export default Attendance;

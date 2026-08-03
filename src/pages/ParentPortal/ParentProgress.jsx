@@ -1,20 +1,46 @@
-import React from "react";
+import React, { useState } from 'react';
+import '../../styles/ParentPortal.css';
+import '../../styles/ParentNavbar.css';
+import BackToHome from '../../components/BackToHome';
 
-export default function ParentProgress() {
+<BackToHome />
+
+const ParentProgress = () => {
+  const [progressNotes, setProgressNotes] = useState([
+    "Learned how to count to 20",
+    "Can spell and write their name",
+    "Knows basic shapes and colors"
+  ]);
+  const [newNote, setNewNote] = useState("");
+
+  const addNote = () => {
+    if (newNote.trim()) {
+      setProgressNotes([...progressNotes, newNote]);
+      setNewNote("");
+    }
+  };
+
   return (
-    <div style={{ padding: "20px" }}>
+    <div>
+     
       <h2>Child Progress</h2>
-      <p>Here you can view your child’s developmental milestones and classroom activities.</p>
-
-      <h3>Recent Activities</h3>
       <ul>
-        <li>🎨 Painted a rainbow in art class</li>
-        <li>📚 Enjoyed storytime about animals</li>
-        <li>🎶 Learned a new nursery rhyme</li>
+        {progressNotes.map((note, idx) => (
+          <li key={idx}>{note}</li>
+        ))}
       </ul>
 
-      <h3>Teacher Notes</h3>
-      <p>“Your child is showing great enthusiasm in group play and is improving in sharing toys with classmates.”</p>
+      <div style={{ marginTop: "1rem" }}>
+        <input
+          type="text"
+          placeholder="Add new progress note"
+          value={newNote}
+          onChange={(e) => setNewNote(e.target.value)}
+        />
+        <button onClick={addNote}>Add Note</button>
+      </div>
     </div>
   );
-}
+};
+
+export default ParentProgress;

@@ -25,7 +25,7 @@ export default function Login() {
       }}
     >
       <h1 style={{ marginBottom: "10px" }}>
-        Yearwood’s Preparatory School
+        Yearwood’s Preparatory and Daycare
       </h1>
       <h2 style={{ marginBottom: "30px" }}>
         School Information Management System (SIMS)

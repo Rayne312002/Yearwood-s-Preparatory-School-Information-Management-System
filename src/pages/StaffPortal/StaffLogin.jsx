@@ -1,69 +1,53 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import '../../styles/Login.css';
+import '../../styles/StaffNavbar.css';
+import BackToHome from '../../components/BackToHome';
 
-export default function StaffLogin() {
-  const navigate = useNavigate();
-  const [email, setEmail] = useState("");
+const StaffLogin = () => {
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (email && password) {
-      alert("Login successful!");
-      navigate("/dashboard"); // redirect to staff dashboard
-    } else {
-      alert("Please enter email and password.");
+    setError("");
+
+    try {
+      const res = await fetch("http://localhost:3000/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("role", data.user.role);
+        navigate("/staff/dashboard");
+      } else {
+        setError(data.error || "Login failed");
+      }
+    } catch (err) {
+      setError("Server error");
     }
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        height: "100vh",
-        backgroundColor: "#f5f5f5",
-      }}
-    >
-      <h2 style={{ marginBottom: "20px" }}>Staff Login</h2>
-      <form
-        onSubmit={handleLogin}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "15px",
-          width: "300px",
-        }}
-      >
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <button
-          type="submit"
-          style={{
-            padding: "10px",
-            backgroundColor: "#2196f3",
-            color: "white",
-            border: "none",
-            borderRadius: "4px",
-          }}
-        >
-          Login
-        </button>
+    <div className="login">
+      <BackToHome />
+      <h2>Staff Login</h2>
+      <form onSubmit={handleLogin}>
+        <input type="text" placeholder="Username" value={username}
+               onChange={(e) => setUsername(e.target.value)} required />
+        <input type="password" placeholder="Password" value={password}
+               onChange={(e) => setPassword(e.target.value)} required />
+        <button type="submit">Login</button>
       </form>
+      {error && <p style={{color:"red"}}>{error}</p>}
     </div>
   );
-}
+};
+
+export default StaffLogin;

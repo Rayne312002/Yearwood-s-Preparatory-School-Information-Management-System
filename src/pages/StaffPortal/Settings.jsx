@@ -1,4 +1,8 @@
 import React, { useState } from "react";
+import '../../styles/Settings.css';
+import '../../styles/StaffNavbar.css';
+import BackToHome from '../../components/BackToHome';
+<BackToHome />
 
 export default function Settings() {
   const [notifications, setNotifications] = useState(true);
