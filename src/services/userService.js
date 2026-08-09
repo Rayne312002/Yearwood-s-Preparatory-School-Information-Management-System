@@ -15,7 +15,7 @@ async function createUser({ username, password, role, first_name, last_name, ema
       [first_name, last_name, email, phone]
     );
     parent_id = profile.rows[0].parent_id;
-  } else if (role === 'Teacher' || role === 'Admin') {
+  } else if (role === 'Teacher' || role === 'Admin' || role === 'Daycare Attendant') {
     const profile = await pool.query(
       `INSERT INTO staff (first_name, last_name, email, role)
        VALUES ($1, $2, $3, $4) RETURNING staff_id`,
