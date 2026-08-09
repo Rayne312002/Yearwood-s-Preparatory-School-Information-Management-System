@@ -12,14 +12,12 @@ const ParentLogin = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
-
     try {
-      const res = await fetch("http://localhost:3000/api/login", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
       });
-
       const data = await res.json();
       if (res.ok) {
         localStorage.setItem("token", data.token);
@@ -34,8 +32,7 @@ const ParentLogin = () => {
   };
 
   return (
-    <div className="login">
-      <BackToHome />
+    <div className="auth-page parent-theme">
       <h2>Parent Login</h2>
       <form onSubmit={handleLogin}>
         <input type="text" placeholder="Username" value={username}
@@ -43,8 +40,15 @@ const ParentLogin = () => {
         <input type="password" placeholder="Password" value={password}
                onChange={(e) => setPassword(e.target.value)} required />
         <button type="submit">Login</button>
+        {error && <p className="error-msg">{error}</p>}
       </form>
-      {error && <p style={{color:"red"}}>{error}</p>}
+      <div className="auth-links">
+        <a href="/parent/signup">Sign up</a>
+        <a href="/parent/forgot-password">Forgot password?</a>
+      </div>
+      <div className="back-home-wrapper">
+        <BackToHome />
+      </div>
     </div>
   );
 };

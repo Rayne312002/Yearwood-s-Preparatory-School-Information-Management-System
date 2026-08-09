@@ -1,32 +1,27 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import '../../styles/Dashboard.css';
 import '../../styles/DashboardCard.css';
-import '../../styles/StaffNavbar.css';
-import BackToHome from '../../components/BackToHome';
-<BackToHome />
 
 const Dashboard = () => {
   return (
-    <div className="portal-container">
-    
-      <h2>Staff Dashboard</h2>
-      <p>Welcome back, Staff! Manage your daily tasks below.</p>
-
-      <nav>
-        <ul>
-          <li><Link to="/staff/attendance">Attendance</Link></li>
-          <li><Link to="/staff/daycare">Daycare Categories</Link></li>
-          <li><Link to="/staff/reports">Reports</Link></li>
-          <li><Link to="/staff/settings">Settings</Link></li>
-          <li><Link to="/staff/add-child">Add Child</Link></li>
-        </ul>
-      </nav>
-
-      <div className="portal-content">
-        <p>Select a section above to manage school data.</p>
+    <>
+      <h2>Welcome to Yearwood's Preparatory SIMS</h2>
+      <p>Quick overview for teachers and parents.</p>
+      <div className="stat-cards">
+        <div className="stat-card stat-card-green">
+          <h3>Total Students</h3>
+          <p>45</p>
+        </div>
+        <div className="stat-card stat-card-yellow">
+          <h3>Today's Attendance</h3>
+          <p>42 present</p>
+        </div>
+        <div className="stat-card stat-card-blue">
+          <h3>Upcoming Events</h3>
+          <p>Storytime Friday</p>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

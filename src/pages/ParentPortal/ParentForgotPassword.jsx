@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import '../../styles/Login.css';
 import BackToHome from '../../components/BackToHome';
-<BackToHome />
 
 const ParentForgotPassword = () => {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -12,17 +11,15 @@ const ParentForgotPassword = () => {
     e.preventDefault();
     setError("");
     setMessage("");
-
     try {
-      const res = await fetch("http://localhost:5000/auth/forgot-password", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ username })
       });
-
       const data = await res.json();
       if (res.ok) {
-        setMessage(`Reset token: ${data.resetToken}`);
+        setMessage(`Your temporary password is: ${data.tempPassword}`);
       } else {
         setError(data.error || "Request failed");
       }
@@ -32,15 +29,21 @@ const ParentForgotPassword = () => {
   };
 
   return (
-    <div>
+    <div className="auth-page parent-theme">
       <h2>Parent Forgot Password</h2>
       <form onSubmit={handleForgotPassword}>
-        <input type="email" placeholder="Enter your email"
-               value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input type="text" placeholder="Enter your username"
+               value={username} onChange={(e) => setUsername(e.target.value)} required />
         <button type="submit">Request Reset</button>
+        {message && <p className="success-msg">{message}</p>}
+        {error && <p className="error-msg">{error}</p>}
       </form>
-      {message && <p style={{color:"green"}}>{message}</p>}
-      {error && <p style={{color:"red"}}>{error}</p>}
+      <div className="auth-links">
+        <a href="/parent/login">Back to login</a>
+      </div>
+      <div className="back-home-wrapper">
+        <BackToHome />
+      </div>
     </div>
   );
 };

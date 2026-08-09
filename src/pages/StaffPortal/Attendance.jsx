@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import '../../styles/Attendance.css';
 import '../../styles/Table.css';
-import '../../styles/StaffNavbar.css';
 import BackToHome from '../../components/BackToHome';
-<BackToHome />
+
 const Attendance = () => {
   const [records, setRecords] = useState([]);
 
@@ -14,16 +13,31 @@ const Attendance = () => {
 
   return (
     <div>
-      
+      <BackToHome />
       <h3>Staff Attendance Management</h3>
-      <button onClick={() => markAttendance("John Doe", "Present")}>Mark John Present</button>
-      <button onClick={() => markAttendance("Jane Doe", "Absent")}>Mark Jane Absent</button>
+      <table className="styled-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {records.map((rec, idx) => (
+            <tr key={idx}>
+              <td>{rec.date}</td>
+              <td>{rec.childName}</td>
+              <td>{rec.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-      <ul>
-        {records.map((rec, idx) => (
-          <li key={idx}>{rec.date} - {rec.childName}: {rec.status}</li>
-        ))}
-      </ul>
+      <div className="attendance-actions">
+        <button onClick={() => markAttendance("John Doe", "Present")}>Mark John Present</button>
+        <button onClick={() => markAttendance("Jane Doe", "Absent")}>Mark Jane Absent</button>
+      </div>
     </div>
   );
 };
