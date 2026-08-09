@@ -75,7 +75,7 @@ export default function YearwoodPrepHome() {
               fontSize: "16px",
             }}
           >
-            Staff Login
+            Staff Portal
           </button>
         </div>
       </div>

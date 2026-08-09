@@ -10,6 +10,8 @@ const ParentSignup = () => {
   const [phone, setPhone] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [child_name, setChildName] = useState("");
+  const [category, setCategory] = useState("Infant");
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -21,7 +23,8 @@ const ParentSignup = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          username, password, role: "Parent", first_name, last_name, email, phone
+          username, password, role: "Parent", first_name, last_name, email, phone,
+          child_name, category
         })
       });
       const data = await res.json();
@@ -47,6 +50,13 @@ const ParentSignup = () => {
                onChange={(e) => setEmail(e.target.value)} required />
         <input type="tel" placeholder="Phone" value={phone}
                onChange={(e) => setPhone(e.target.value)} />
+        <input type="text" placeholder="Child's Name" value={child_name}
+               onChange={(e) => setChildName(e.target.value)} required />
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          <option value="Infant">Infant</option>
+          <option value="Toddler">Toddler</option>
+          <option value="Preschool">Preschool</option>
+        </select>
         <input type="text" placeholder="Username" value={username}
                onChange={(e) => setUsername(e.target.value)} required />
         <input type="password" placeholder="Password" value={password}

@@ -46,6 +46,7 @@ const StaffSignup = () => {
         <select value={role} onChange={(e) => setRole(e.target.value)}>
           <option value="Teacher">Teacher</option>
           <option value="Admin">Principal</option>
+          <option value="Daycare Attendant">Daycare Attendant</option>
         </select>
         <input type="text" placeholder="Username" value={username}
                onChange={(e) => setUsername(e.target.value)} required />

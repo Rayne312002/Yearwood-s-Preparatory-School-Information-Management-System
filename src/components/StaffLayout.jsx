@@ -33,7 +33,8 @@ const StaffLayout = () => {
           )}
         </ul>
         <div className="navbar-user">
-          <span>{role === 'Admin' ? 'Principal' : 'Teacher'}</span>
+         
+        
           <button className="logout-btn" onClick={handleLogout}>Logout</button>
         </div>
       </nav>

@@ -26,7 +26,7 @@ const ParentLayout = () => {
           <li><Link to="/parent/settings">Account Settings</Link></li>
         </ul>
         <div className="navbar-user">
-          <span>Parent</span>
+          
           <button className="logout-btn" onClick={handleLogout}>Logout</button>
         </div>
       </nav>
