@@ -24,3 +24,16 @@
 .parent-navbar a:hover {
   text-decoration: underline;
 }
+.parent-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.parent-navbar .navbar-brand {
+  margin-right: 24px;
+}
+
+.parent-navbar .navbar-user {
+  margin-left: auto;
+}
