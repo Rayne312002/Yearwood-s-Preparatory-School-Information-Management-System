@@ -15,7 +15,7 @@ const Attendance = () => {
     <div>
       <BackToHome />
       <h3>Staff Attendance Management</h3>
-      <table className="styled-table">
+      <table className="custom-table">
         <thead>
           <tr>
             <th>Date</th>
